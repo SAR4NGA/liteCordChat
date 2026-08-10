@@ -304,7 +304,7 @@ export function RoomPage() {
   if (!room) {
     if (isRejoining) {
       return (
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', backgroundColor: '#09090b', color: '#fff', fontFamily: 'monospace' }}>
+        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', backgroundColor: 'var(--bg-darker)', color: 'var(--text-primary)', fontFamily: 'monospace' }}>
           <h2>REJOINING MESH...</h2>
         </div>
       );
@@ -542,7 +542,7 @@ export function RoomPage() {
           left: '50%',
           transform: 'translateX(-50%)',
           background: isBackchannelActive ? 'var(--accent-red)' : 'var(--bg-surface-elevated)',
-          color: 'white',
+          color: isBackchannelActive ? '#ffffff' : 'var(--text-primary)',
           padding: '12px 30px',
           borderRadius: '40px',
           fontWeight: 'bold',
@@ -559,8 +559,8 @@ export function RoomPage() {
             width: '10px',
             height: '10px',
             borderRadius: '50%',
-            background: isBackchannelActive ? 'white' : 'var(--accent-blue)',
-            boxShadow: isBackchannelActive ? '0 0 10px white' : 'none',
+            background: isBackchannelActive ? '#ffffff' : 'var(--accent-primary)',
+            boxShadow: isBackchannelActive ? '0 0 10px #ffffff' : 'none',
             animation: isBackchannelActive ? 'blink 0.5s infinite' : 'none'
           }} />
           {isBackchannelActive ? 'BACKCHANNEL ACTIVE' : 'HOLD "B" FOR BACKCHANNEL'}

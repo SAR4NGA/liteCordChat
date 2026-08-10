@@ -11,6 +11,7 @@ export function Home() {
   const [userName, setUserName] = useState('');
   const [createRoomId, setCreateRoomId] = useState('');
   const [roomIdInput, setRoomIdInput] = useState('');
+  const [roomMode, setRoomMode] = useState<'create' | 'join'>('create');
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
 
@@ -113,34 +114,72 @@ export function Home() {
         </div>
 
         <div className="glass-card" style={{ padding: '24px' }}>
-          <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 'bold', color: 'var(--accent-white)', textTransform: 'uppercase', marginBottom: '20px', textAlign: 'center', letterSpacing: '0.1em' }}>Room Options</label>
+          <div style={{ 
+            display: 'flex', 
+            background: 'var(--border-dim)', 
+            borderRadius: '50px', 
+            padding: '4px',
+            marginBottom: '24px',
+            border: '1px solid var(--border-dim)'
+          }}>
+            <div 
+              onClick={() => setRoomMode('create')}
+              style={{ 
+                flex: 1, 
+                textAlign: 'center', 
+                padding: '10px 16px',
+                borderRadius: '50px',
+                cursor: 'pointer',
+                background: roomMode === 'create' ? 'var(--accent-primary)' : 'transparent',
+                color: roomMode === 'create' ? 'var(--text-inverse)' : 'var(--text-secondary)',
+                fontWeight: 'bold',
+                fontSize: '0.85rem',
+                transition: 'all 0.2s ease',
+                fontFamily: 'var(--font-sans)'
+              }}>
+              Create Room
+            </div>
+            <div 
+              onClick={() => setRoomMode('join')}
+              style={{ 
+                flex: 1, 
+                textAlign: 'center', 
+                padding: '10px 16px',
+                borderRadius: '50px',
+                cursor: 'pointer',
+                background: roomMode === 'join' ? 'var(--accent-primary)' : 'transparent',
+                color: roomMode === 'join' ? 'var(--text-inverse)' : 'var(--text-secondary)',
+                fontWeight: 'bold',
+                fontSize: '0.85rem',
+                transition: 'all 0.2s ease',
+                fontFamily: 'var(--font-sans)'
+              }}>
+              Join Room
+            </div>
+          </div>
           
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <input 
-                className="hover-glow"
-                placeholder="Room Name (Optional)" 
-                value={createRoomId} 
-                onChange={e => setCreateRoomId(e.target.value)} 
-              />
-              <button className="primary" onClick={handleCreateRoom} style={{ width: '100%' }}>Create New Room</button>
-            </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '15px', color: 'var(--text-muted)', fontSize: '0.7rem' }}>
-              <div style={{ flex: 1, height: '1px', background: 'var(--border-dim)' }} />
-              OR
-              <div style={{ flex: 1, height: '1px', background: 'var(--border-dim)' }} />
-            </div>
-
-            <div style={{ display: 'flex', gap: '10px' }}>
-              <input 
-                className="hover-glow"
-                placeholder="Room ID" 
-                value={roomIdInput} 
-                onChange={e => setRoomIdInput(e.target.value)} 
-              />
-              <button onClick={handleJoinRoom} style={{ minWidth: '80px' }}>Join</button>
-            </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+            {roomMode === 'create' ? (
+              <>
+                <input 
+                  className="hover-glow"
+                  placeholder="Room Name (Optional)" 
+                  value={createRoomId} 
+                  onChange={e => setCreateRoomId(e.target.value)} 
+                />
+                <button className="primary" onClick={handleCreateRoom} style={{ width: '100%', padding: '12px' }}>Create New Room</button>
+              </>
+            ) : (
+              <>
+                <input 
+                  className="hover-glow"
+                  placeholder="Enter Room ID" 
+                  value={roomIdInput} 
+                  onChange={e => setRoomIdInput(e.target.value)} 
+                />
+                <button className="primary" onClick={handleJoinRoom} style={{ width: '100%', padding: '12px' }}>Join Room</button>
+              </>
+            )}
           </div>
         </div>
       </div>
