@@ -9,6 +9,20 @@ import { SERVER_URL } from './config';
 function App() {
   const { connect, disconnect } = useSocketStore();
   const [serverVersion, setServerVersion] = useState<string>('...');
+  
+  // Theme Toggle State
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    return (localStorage.getItem('theme') as 'dark' | 'light') || 'dark';
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+  };
 
   useEffect(() => {
     connect();
@@ -28,15 +42,41 @@ function App() {
         position: 'fixed',
         top: '15px',
         left: '20px',
-        color: 'var(--accent-gray)',
-        fontSize: '0.85rem',
-        fontWeight: 'bold',
         zIndex: 9999,
-        fontFamily: 'var(--font-mono)',
-        letterSpacing: '0.05em',
-        opacity: 0.8
+        display: 'flex',
+        alignItems: 'center',
+        gap: '12px'
       }}>
-        C: 2.05 | S: {serverVersion}
+        <img src="/lite.svg" alt="Logo" style={{ height: '28px', width: 'auto' }} />
+        <button 
+          onClick={toggleTheme}
+          style={{ 
+            background: 'transparent', 
+            border: 'none', 
+            color: 'var(--text-secondary)',
+            padding: '4px',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            boxShadow: 'none'
+          }}
+          title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
+        >
+          <span className="material-icons-outlined" style={{ fontSize: '1.2rem' }}>
+            {theme === 'dark' ? 'light_mode' : 'dark_mode'}
+          </span>
+        </button>
+        <div style={{
+          color: 'var(--accent-gray)',
+          fontSize: '0.85rem',
+          fontWeight: 'bold',
+          fontFamily: 'var(--font-mono)',
+          letterSpacing: '0.05em',
+          opacity: 0.8
+        }}>
+          C: 2.05 | S: {serverVersion}
+        </div>
       </div>
       <Routes>
         <Route path="/" element={<Home />} />
