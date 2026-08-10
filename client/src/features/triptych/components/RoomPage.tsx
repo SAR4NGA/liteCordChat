@@ -320,17 +320,14 @@ export function RoomPage() {
   };
 
   return (
-    <div style={{ padding: '20px', maxWidth: '1400px', margin: '0 auto', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <header style={{
+    <div className="mesh-bg" style={{ padding: '20px', maxWidth: '1400px', margin: '0 auto', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <header className="glass-panel" style={{
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
         marginBottom: '30px',
         padding: '15px 25px',
-        background: 'var(--bg-surface)',
-        borderRadius: 'var(--radius-lg)',
-        border: '1px solid var(--border-subtle)',
-        boxShadow: '0 4px 20px rgba(0,0,0,0.3)'
+        borderRadius: 'var(--radius-lg)'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
           <h1 style={{ margin: 0, fontSize: '1.2rem', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)' }}>
@@ -419,28 +416,24 @@ export function RoomPage() {
         </div>
       </header>
 
-      <div style={{
-        background: 'var(--bg-surface)',
+      <div className="glass-card" style={{
         padding: '12px 20px',
-        borderRadius: 'var(--radius-md)',
         marginBottom: '30px',
         fontSize: '0.85rem',
         display: 'flex',
         alignItems: 'center',
-        border: '1px solid var(--border-dim)',
         gap: '15px'
       }}>
         <span style={{ color: 'var(--text-muted)', fontWeight: 'bold', textTransform: 'uppercase', fontSize: '0.7rem' }}>Invite Link</span>
         <code style={{ flex: 1, background: 'var(--bg-dark)', padding: '6px 12px' }}>{inviteLink}</code>
-        <button onClick={copyInvite} style={{ padding: '5px 15px', fontSize: '0.75rem' }}>COPY</button>
+        <button className="hover-glow" onClick={copyInvite} style={{ padding: '5px 15px', fontSize: '0.75rem' }}>COPY</button>
       </div>
 
       <div className="triptych-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '25px', flex: 1, minHeight: '500px' }}>
         {areas.map(area => (
-          <div key={area.id} style={{
-            background: currentUser?.roomArea === area.id ? 'rgba(59, 130, 246, 0.03)' : 'var(--bg-dark)',
-            border: currentUser?.roomArea === area.id ? '1px solid var(--accent-green)' : '1px solid var(--border-subtle)',
-            borderRadius: 'var(--radius-lg)',
+          <div key={area.id} className="glass-panel" style={{
+            backgroundColor: currentUser?.roomArea === area.id ? 'rgba(255, 255, 255, 0.03)' : undefined,
+            borderColor: currentUser?.roomArea === area.id ? 'var(--accent-green)' : undefined,
             padding: '20px',
             display: 'flex',
             flexDirection: 'column',
@@ -449,11 +442,11 @@ export function RoomPage() {
             overflow: 'hidden'
           }}>
             {currentUser?.roomArea === area.id && (
-              <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '2px', background: 'var(--accent-blue)' }} />
+              <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '2px', background: 'var(--accent-primary)' }} />
             )}
 
             <div style={{ display: 'flex', justifyContent: 'flex-start', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
-              <h2 style={{ margin: 0, fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: currentUser?.roomArea === area.id ? 'var(--accent-blue)' : 'var(--text-secondary)' }}>
+              <h2 style={{ margin: 0, fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: currentUser?.roomArea === area.id ? 'var(--accent-primary)' : 'var(--text-secondary)' }}>
                 {area.label}
               </h2>
               {currentUser?.roomArea !== area.id && (
@@ -468,13 +461,13 @@ export function RoomPage() {
                 const health = peerStats?.health || 'good';
 
                 return (
-                  <div key={m.id} style={{
+                  <div key={m.id} className="hover-glow" style={{
                     display: 'flex',
                     alignItems: 'center',
-                    padding: '12px',
+                    padding: '8px 12px',
                     background: isSpeaking ? 'var(--bg-surface-elevated)' : 'rgba(255,255,255,0.02)',
-                    borderRadius: 'var(--radius-md)',
-                    border: `1px solid ${isSpeaking ? 'var(--accent-green)' : m.isTeamAdmin ? 'var(--accent-green)' : 'var(--border-dim)'}`,
+                    borderRadius: '50px',
+                    border: `1px solid ${isSpeaking ? 'var(--accent-green)' : m.isTeamAdmin ? 'var(--accent-primary)' : 'var(--border-dim)'}`,
                     boxShadow: isSpeaking ? '0 0 15px rgba(34, 197, 94, 0.1)' : 'none',
                     transition: 'all 0.2s ease',
                     position: 'relative'
@@ -575,16 +568,13 @@ export function RoomPage() {
       )}
 
       {socket?.id === room.hostId && pendingKnocks.length > 0 && (
-        <div style={{
+        <div className="glass-panel" style={{
           position: 'fixed',
           top: '100px',
           right: '30px',
           width: '320px',
-          background: 'var(--bg-surface)',
           padding: '20px',
           borderRadius: 'var(--radius-lg)',
-          border: '1px solid var(--accent-gray)',
-          boxShadow: '0 10px 40px rgba(0,0,0,0.5)',
           zIndex: 900,
           maxHeight: '400px',
           overflowY: 'auto'
@@ -594,7 +584,7 @@ export function RoomPage() {
           </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {pendingKnocks.map(k => (
-              <div key={k.id} style={{ display: 'flex', alignItems: 'center', background: 'var(--bg-dark)', padding: '10px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-dim)' }}>
+              <div key={k.id} className="glass-card hover-glow" style={{ display: 'flex', alignItems: 'center', padding: '10px' }}>
                 <div style={{
                   width: '28px',
                   height: '28px',
