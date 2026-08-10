@@ -60,23 +60,19 @@ export function Home() {
   };
 
   return (
-    <div style={{ 
+    <div className="mesh-bg" style={{ 
       minHeight: '100vh', 
       display: 'flex', 
       flexDirection: 'column',
       justifyContent: 'center', 
       alignItems: 'center', 
-      padding: '20px',
-      background: 'radial-gradient(circle at center, var(--bg-surface) 0%, var(--bg-darker) 100%)'
+      padding: '20px'
     }}>
-      <div style={{ 
+      <div className="glass-panel" style={{ 
         maxWidth: '400px', 
         width: '100%',
-        background: 'var(--bg-dark)',
         padding: '30px',
-        borderRadius: 'var(--radius-lg)',
-        border: '1px solid var(--border-subtle)',
-        boxShadow: '0 10px 30px rgba(0,0,0,0.5)'
+        borderRadius: 'var(--radius-lg)'
       }}>
         <div style={{ textAlign: 'center', marginBottom: '30px' }}>
           <h1 style={{ 
@@ -108,6 +104,7 @@ export function Home() {
         <div style={{ marginBottom: '30px' }}>
           <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 'bold', color: 'var(--accent-gray)', textTransform: 'uppercase', marginLeft: '8px', marginBottom: '8px', letterSpacing: '0.05em' }}>  Name<label style={{ color: 'var(--accent-red)' }}> *</label></label>
           <input 
+            className="hover-glow"
             placeholder="Your Display Name" 
             value={userName} 
             onChange={e => setUserName(e.target.value)}
@@ -115,12 +112,13 @@ export function Home() {
           />
         </div>
 
-        <div style={{ padding: '24px', background: 'var(--bg-surface)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-dim)', boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.2)' }}>
+        <div className="glass-card" style={{ padding: '24px' }}>
           <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 'bold', color: 'var(--accent-white)', textTransform: 'uppercase', marginBottom: '20px', textAlign: 'center', letterSpacing: '0.1em' }}>Room Options</label>
           
           <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <input 
+                className="hover-glow"
                 placeholder="Room Name (Optional)" 
                 value={createRoomId} 
                 onChange={e => setCreateRoomId(e.target.value)} 
@@ -136,6 +134,7 @@ export function Home() {
 
             <div style={{ display: 'flex', gap: '10px' }}>
               <input 
+                className="hover-glow"
                 placeholder="Room ID" 
                 value={roomIdInput} 
                 onChange={e => setRoomIdInput(e.target.value)} 
