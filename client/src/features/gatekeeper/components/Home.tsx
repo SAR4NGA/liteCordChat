@@ -11,7 +11,7 @@ export function Home() {
   const [userName, setUserName] = useState('');
   const [createRoomId, setCreateRoomId] = useState('');
   const [roomIdInput, setRoomIdInput] = useState('');
-  const [roomMode, setRoomMode] = useState<'create' | 'join'>('create');
+  const [roomMode, setRoomMode] = useState<'create' | 'join' | null>(null);
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
 
@@ -60,26 +60,31 @@ export function Home() {
     joinRoom(roomIdInput, userName, avatar);
   };
 
+  const toggleMode = (mode: 'create' | 'join') => {
+    setRoomMode(prev => (prev === mode ? null : mode));
+    setError(null);
+  };
+
   return (
-    <div className="mesh-bg" style={{ 
-      minHeight: '100vh', 
-      display: 'flex', 
+    <div className="mesh-bg" style={{
+      minHeight: '100vh',
+      display: 'flex',
       flexDirection: 'column',
-      justifyContent: 'center', 
-      alignItems: 'center', 
+      justifyContent: 'center',
+      alignItems: 'center',
       padding: '20px'
     }}>
-      <div className="glass-panel" style={{ 
-        maxWidth: '400px', 
+      <div className="glass-panel" style={{
+        maxWidth: '400px',
         width: '100%',
         padding: '30px',
         borderRadius: 'var(--radius-lg)'
       }}>
         <div style={{ textAlign: 'center', marginBottom: '30px' }}>
-          <h1 style={{ 
-            fontSize: '2.5rem', 
-            fontFamily: "'Comfortaa', sans-serif", 
-            letterSpacing: '-0.02em', 
+          <h1 style={{
+            fontSize: '2.5rem',
+            fontFamily: "'Comfortaa', sans-serif",
+            letterSpacing: '-0.02em',
             marginBottom: '8px',
             fontWeight: 700
           }}>
@@ -89,11 +94,11 @@ export function Home() {
         </div>
 
         {error && (
-          <div style={{ 
-            background: 'var(--accent-red)', 
-            color: 'white', 
-            padding: '10px', 
-            borderRadius: 'var(--radius-md)', 
+          <div style={{
+            background: 'var(--accent-red)',
+            color: 'white',
+            padding: '10px',
+            borderRadius: 'var(--radius-md)',
             marginBottom: '20px',
             fontSize: '0.85rem',
             textAlign: 'center'
@@ -102,88 +107,102 @@ export function Home() {
           </div>
         )}
 
-        <div style={{ marginBottom: '30px' }}>
-          <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 'bold', color: 'var(--accent-gray)', textTransform: 'uppercase', marginLeft: '8px', marginBottom: '8px', letterSpacing: '0.05em' }}>  Name<label style={{ color: 'var(--accent-red)' }}> *</label></label>
-          <input 
+        <div style={{ marginBottom: '24px' }}>
+          <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 'bold', color: 'var(--accent-gray)', textTransform: 'uppercase', marginLeft: '8px', marginBottom: '8px', letterSpacing: '0.05em' }}>
+            Name<label style={{ color: 'var(--accent-red)' }}> *</label>
+          </label>
+          <input
             className="hover-glow"
-            placeholder="Your Display Name" 
-            value={userName} 
+            placeholder="Your Display Name"
+            value={userName}
             onChange={e => setUserName(e.target.value)}
             style={{ fontSize: '1.1rem', padding: '12px 16px' }}
           />
         </div>
 
-        <div className="glass-card" style={{ padding: '24px' }}>
-          <div style={{ 
-            display: 'flex', 
-            background: 'var(--border-dim)', 
-            borderRadius: '50px', 
-            padding: '4px',
-            marginBottom: '24px',
-            border: '1px solid var(--border-dim)'
-          }}>
-            <div 
-              onClick={() => setRoomMode('create')}
-              style={{ 
-                flex: 1, 
-                textAlign: 'center', 
-                padding: '10px 16px',
-                borderRadius: '50px',
-                cursor: 'pointer',
-                background: roomMode === 'create' ? 'var(--accent-primary)' : 'transparent',
-                color: roomMode === 'create' ? 'var(--text-inverse)' : 'var(--text-secondary)',
-                fontWeight: 'bold',
-                fontSize: '0.85rem',
-                transition: 'all 0.2s ease',
-                fontFamily: 'var(--font-sans)'
-              }}>
-              Create Room
-            </div>
-            <div 
-              onClick={() => setRoomMode('join')}
-              style={{ 
-                flex: 1, 
-                textAlign: 'center', 
-                padding: '10px 16px',
-                borderRadius: '50px',
-                cursor: 'pointer',
-                background: roomMode === 'join' ? 'var(--accent-primary)' : 'transparent',
-                color: roomMode === 'join' ? 'var(--text-inverse)' : 'var(--text-secondary)',
-                fontWeight: 'bold',
-                fontSize: '0.85rem',
-                transition: 'all 0.2s ease',
-                fontFamily: 'var(--font-sans)'
-              }}>
-              Join Room
-            </div>
-          </div>
-          
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+        {/* Action Buttons */}
+        <div style={{ display: 'flex', gap: '12px', marginBottom: roomMode ? '16px' : '0' }}>
+          <button
+            onClick={() => toggleMode('create')}
+            style={{
+              flex: 1,
+              padding: '12px',
+              fontWeight: 'bold',
+              fontSize: '0.9rem',
+              background: roomMode === 'create' ? 'var(--accent-primary)' : 'transparent',
+              color: roomMode === 'create' ? 'var(--text-inverse)' : 'var(--text-secondary)',
+              border: '1px solid var(--border-subtle)',
+              borderRadius: 'var(--radius-md)',
+              cursor: 'pointer',
+              transition: 'all 0.2s ease',
+            }}
+          >
+            + Create
+          </button>
+          <button
+            onClick={() => toggleMode('join')}
+            style={{
+              flex: 1,
+              padding: '12px',
+              fontWeight: 'bold',
+              fontSize: '0.9rem',
+              background: roomMode === 'join' ? 'var(--accent-primary)' : 'transparent',
+              color: roomMode === 'join' ? 'var(--text-inverse)' : 'var(--text-secondary)',
+              border: '1px solid var(--border-subtle)',
+              borderRadius: 'var(--radius-md)',
+              cursor: 'pointer',
+              transition: 'all 0.2s ease',
+            }}
+          >
+            → Join
+          </button>
+        </div>
+
+        {/* Expandable Panel */}
+        {roomMode && (
+          <div
+            className="glass-card"
+            style={{
+              padding: '20px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '12px',
+              animation: 'fadeIn 0.25s ease-out',
+            }}
+          >
             {roomMode === 'create' ? (
               <>
-                <input 
+                <input
                   className="hover-glow"
-                  placeholder="Room Name (Optional)" 
-                  value={createRoomId} 
-                  onChange={e => setCreateRoomId(e.target.value)} 
+                  placeholder="Room Name (Optional)"
+                  value={createRoomId}
+                  onChange={e => setCreateRoomId(e.target.value)}
+                  onKeyDown={e => e.key === 'Enter' && handleCreateRoom()}
+                  autoFocus
                 />
-                <button className="primary" onClick={handleCreateRoom} style={{ width: '100%', padding: '12px' }}>Create New Room</button>
+                <button className="primary" onClick={handleCreateRoom} style={{ width: '100%', padding: '12px' }}>
+                  Create New Room
+                </button>
               </>
             ) : (
               <>
-                <input 
+                <input
                   className="hover-glow"
-                  placeholder="Enter Room ID" 
-                  value={roomIdInput} 
-                  onChange={e => setRoomIdInput(e.target.value)} 
+                  placeholder="Enter Room ID"
+                  value={roomIdInput}
+                  onChange={e => setRoomIdInput(e.target.value)}
+                  onKeyDown={e => e.key === 'Enter' && handleJoinRoom()}
+                  autoFocus
                 />
-                <button className="primary" onClick={handleJoinRoom} style={{ width: '100%', padding: '12px' }}>Join Room</button>
+                <button className="primary" onClick={handleJoinRoom} style={{ width: '100%', padding: '12px' }}>
+                  Join Room
+                </button>
               </>
             )}
           </div>
-        </div>
+        )}
       </div>
-      
+
       <footer style={{ marginTop: '40px', color: 'var(--text-muted)', fontSize: '0.75rem', fontFamily: 'var(--font-mono)' }}>
         SECURE P2P · NO ACCOUNTS · ZERO LOGS
       </footer>
