@@ -5,6 +5,7 @@ import { Home } from './features/gatekeeper/components/Home';
 import { JoinInvite } from './features/gatekeeper/components/JoinInvite';
 import { RoomPage } from './features/triptych/components/RoomPage';
 import { SERVER_URL } from './config';
+import { MdLightMode, MdDarkMode } from 'react-icons/md';
 
 function App() {
   const { connect, disconnect } = useSocketStore();
@@ -63,9 +64,10 @@ function App() {
           }}
           title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
         >
-          <span className="material-icons-outlined" style={{ fontSize: '1.2rem' }}>
-            {theme === 'dark' ? 'light_mode' : 'dark_mode'}
-          </span>
+          {theme === 'dark'
+            ? <MdLightMode style={{ fontSize: '1.2rem' }} />
+            : <MdDarkMode style={{ fontSize: '1.2rem' }} />
+          }
         </button>
         <div style={{
           color: 'var(--accent-gray)',
