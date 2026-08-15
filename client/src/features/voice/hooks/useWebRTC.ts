@@ -263,26 +263,39 @@ export const useWebRTC = ({ localStream, onRemoteStream, onPeerLeft, onBackchann
   }, [localStream]);
 
   // ── Backchannel PTT transmission ───────────────────────────────────────────
+  // Strategy: add tracks ONCE per peer on first PTT press, then just toggle
+  // track.enabled for subsequent presses. removeTrack() leaves orphaned sender
+  // objects that cause getSenders().length > 0, so addTrack() never fires again
+  // after the first release — breaking PTT from the second press onwards.
   const sendBackchannel = useCallback((active: boolean) => {
     if (!socket || !room) return;
     const currentUser = room.members.find(m => m.id === socket.id);
-    if (!currentUser?.isTeamAdmin) return;
+    // Allow team admins OR the host to initiate backchannel
+    const isEligible = currentUser?.isTeamAdmin || socket.id === room.hostId;
+    if (!isEligible) return;
 
+    // Target all other members — the server guards who can actually receive
     room.members.forEach(member => {
-      if (member.id !== socket.id && (member.isTeamAdmin || member.id === room.hostId)) {
-        let bc = bcs.current.get(member.id);
-        if (!bc) {
-          bc = createPeerConnection(member.id, socket.id! > member.id, true);
-        }
+      if (member.id === socket.id) return;
 
-        const senders = bc.getSenders();
-        if (active) {
-          if (senders.length === 0 && localStream) {
-            localStream.getTracks().forEach(track => bc!.addTrack(track, localStream));
-          }
-        } else {
-          senders.forEach(s => bc!.removeTrack(s));
-        }
+      let bc = bcs.current.get(member.id);
+      if (!bc) {
+        bc = createPeerConnection(member.id, socket.id! > member.id, true);
+      }
+
+      const senders = bc.getSenders().filter(s => s.track);
+      if (senders.length === 0 && localStream) {
+        // First press: add tracks (start muted if not active)
+        localStream.getTracks().forEach(track => {
+          const cloned = track.clone();
+          cloned.enabled = active;
+          bc!.addTrack(cloned, localStream);
+        });
+      } else {
+        // Subsequent presses: just flip enabled on existing senders
+        senders.forEach(s => {
+          if (s.track) s.track.enabled = active;
+        });
       }
     });
   }, [socket, room, localStream, createPeerConnection]);
