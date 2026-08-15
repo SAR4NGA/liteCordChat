@@ -6,21 +6,24 @@ import { useWebRTC } from '../../voice/hooks/useWebRTC';
 import { useDataMonitor } from '../../voice/hooks/useDataMonitor';
 import { audioEngine } from '../../voice/utils/audio-engine';
 import { sessionStore } from '../../../shared/sessionStore';
+import {
+  MdMic, MdMicOff, MdLock, MdLockOpen, MdBolt,
+  MdAnalytics, MdWarning, MdLogout, MdLocalFireDepartment,
+  MdStar, MdError
+} from 'react-icons/md';
 
 /** Small muted/volume indicator shown next to each member card. */
 function MicVolumeIcon({ peerId: _peerId, isMuted }: { peerId: string; isMuted: boolean }) {
+  const Icon = isMuted ? MdMicOff : MdMic;
   return (
-    <span
-      className="material-icons-outlined"
+    <Icon
       title={isMuted ? 'Muted' : 'Live'}
       style={{
         fontSize: '1rem',
         color: isMuted ? 'var(--accent-red)' : 'var(--accent-green)',
         opacity: isMuted ? 0.8 : 1,
       }}
-    >
-      {isMuted ? 'mic_off' : 'mic'}
-    </span>
+    />
   );
 }
 
@@ -346,9 +349,10 @@ export function RoomPage() {
             alignItems: 'center',
             gap: '5px'
           }}>
-            <span className="material-icons-outlined" style={{ fontSize: '1rem' }}>
-              {room.isLocked ? 'lock' : 'lock_open'}
-            </span>
+            {room.isLocked
+              ? <MdLock style={{ fontSize: '1rem' }} />
+              : <MdLockOpen style={{ fontSize: '1rem' }} />
+            }
             {room.isLocked ? 'LOCKED' : 'OPEN'}
           </div>
         </div>
@@ -365,17 +369,17 @@ export function RoomPage() {
             fontSize: '0.85rem'
           }}>
             <div title="Data Rate" style={{ color: dataStats.localHealth === 'good' ? 'var(--accent-green)' : 'var(--accent-yellow)', display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <span className="material-icons-outlined" style={{ fontSize: '1.1rem' }}>bolt</span> {dataStats.rateKbps} <span style={{ fontSize: '0.7rem', opacity: 0.6 }}>KBPS</span>
+              <MdBolt style={{ fontSize: '1.1rem' }} /> {dataStats.rateKbps} <span style={{ fontSize: '0.7rem', opacity: 0.6 }}>KBPS</span>
             </div>
             <div style={{ width: '1px', height: '15px', background: 'var(--border-subtle)' }} />
             <div title="Total Data" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <span className="material-icons-outlined" style={{ fontSize: '1.1rem' }}>analytics</span> {(dataStats.totalBytes / 1048576).toFixed(2)} <span style={{ fontSize: '0.7rem', opacity: 0.6 }}>MB</span>
+              <MdAnalytics style={{ fontSize: '1.1rem' }} /> {(dataStats.totalBytes / 1048576).toFixed(2)} <span style={{ fontSize: '0.7rem', opacity: 0.6 }}>MB</span>
             </div>
             {dataStats.localHealth !== 'good' && (
               <>
                 <div style={{ width: '1px', height: '15px', background: 'var(--border-subtle)' }} />
                 <div style={{ color: 'var(--accent-red)', fontWeight: 'bold', animation: 'blink 1s infinite', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  <span className="material-icons-outlined" style={{ fontSize: '1.1rem' }}>warning</span> LOW B/W
+                  <MdWarning style={{ fontSize: '1.1rem' }} /> LOW B/W
                 </div>
               </>
             )}
@@ -384,11 +388,9 @@ export function RoomPage() {
           <button
             onClick={handleToggleMute}
             className={isMuted ? '' : 'primary'}
-            style={{ minWidth: '130px' }}
+            style={{ minWidth: '130px', display: 'flex', alignItems: 'center', gap: '6px', justifyContent: 'center' }}
           >
-            <span className="material-icons-outlined">
-              {isMuted ? 'mic_off' : 'mic'}
-            </span>
+            {isMuted ? <MdMicOff /> : <MdMic />}
             {isMuted ? 'UNMUTE' : 'MUTE'}
           </button>
 
@@ -398,19 +400,17 @@ export function RoomPage() {
             title="Leave Room"
             style={{ padding: '8px 14px', display: 'flex', alignItems: 'center', gap: '6px' }}
           >
-            <span className="material-icons-outlined">logout</span>
+            <MdLogout />
             LEAVE
           </button>
 
           {socket?.id === room.hostId && (
             <div style={{ display: 'flex', gap: '8px' }}>
-              <button onClick={toggleLock} style={{ padding: '8px' }} title={room.isLocked ? 'Unlock Room' : 'Lock Room'}>
-                <span className="material-icons-outlined">
-                  {room.isLocked ? 'lock_open' : 'lock'}
-                </span>
+              <button onClick={toggleLock} style={{ padding: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }} title={room.isLocked ? 'Unlock Room' : 'Lock Room'}>
+                {room.isLocked ? <MdLockOpen /> : <MdLock />}
               </button>
-              <button onClick={handleBurnRoom} className="danger" style={{ padding: '8px' }} title="Burn Room">
-                <span className="material-icons-outlined">local_fire_department</span>
+              <button onClick={handleBurnRoom} className="danger" style={{ padding: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }} title="Burn Room">
+                <MdLocalFireDepartment />
               </button>
             </div>
           )}
@@ -509,7 +509,7 @@ export function RoomPage() {
                         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {m.name} {m.id === socket?.id ? '(YOU)' : ''}
                         </span>
-                        {m.isTeamAdmin && <span className="material-icons-outlined" title="Team Admin" style={{ color: 'var(--accent-yellow)', fontSize: '1rem' }}>star</span>}
+                        {m.isTeamAdmin && <MdStar title="Team Admin" style={{ color: 'var(--accent-yellow)', fontSize: '1rem' }} />}
                       </div>
                       <div style={{ display: 'flex', gap: '8px', marginTop: '2px' }}>
                         {peerStats?.latency && (
@@ -519,7 +519,7 @@ export function RoomPage() {
                         )}
                         {health !== 'good' && (
                           <span style={{ color: health === 'poor' ? 'var(--accent-red)' : 'var(--accent-yellow)', fontSize: '0.65rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '2px' }}>
-                            <span className="material-icons-outlined" style={{ fontSize: '0.8rem' }}>bolt</span> {health.toUpperCase()}
+                            <MdBolt style={{ fontSize: '0.8rem' }} /> {health.toUpperCase()}
                           </span>
                         )}
                       </div>
@@ -626,7 +626,7 @@ export function RoomPage() {
           fontWeight: 'bold',
           maxWidth: '90vw',
         }}>
-          <span className="material-icons-outlined" style={{ fontSize: '1.1rem' }}>error</span>
+          <MdError style={{ fontSize: '1.1rem' }} />
           {lastError}
           <button
             onClick={clearError}
