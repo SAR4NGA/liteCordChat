@@ -245,7 +245,8 @@ export function RoomPage() {
 
   // Keyboard PTT for Backchannel
   useEffect(() => {
-    if (!currentUser?.isTeamAdmin) return;
+    const isBackchannelEligible = currentUser?.isTeamAdmin || socket?.id === room?.hostId;
+    if (!isBackchannelEligible) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key.toLowerCase() === 'b' && !isBackchannelActive) {
@@ -535,7 +536,7 @@ export function RoomPage() {
         ))}
       </div>
 
-      {currentUser?.isTeamAdmin && (
+      {(currentUser?.isTeamAdmin || socket?.id === room?.hostId) && (
         <div style={{
           position: 'fixed',
           bottom: '30px',
