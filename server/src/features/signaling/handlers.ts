@@ -185,11 +185,12 @@ export const registerHandlers = (io: Server, socket: Socket) => {
     if (!room) return;
 
     const user = room.members.find(m => m.id === socket.id);
-    if (!user || !user.isTeamAdmin) return;
+    // Allow team admins OR the host to send backchannel signals
+    if (!user || (!user.isTeamAdmin && socket.id !== room.hostId)) return;
 
-    // Verify the target is a valid member (Team Admin or Host) before forwarding
+    // Verify the target is a valid member of the room before forwarding
     const target = room.members.find(m => m.id === payload.to);
-    if (!target || (!target.isTeamAdmin && target.id !== room.hostId)) return;
+    if (!target) return;
 
     socket.to(payload.to).emit(SOCKET_EVENTS.BACKCHANNEL, {
       from: socket.id,
