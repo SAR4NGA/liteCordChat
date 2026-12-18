@@ -58,7 +58,3 @@ You can run the client and server using the provided npm scripts from the root d
 - **Text Chat Space (Planned):** A dedicated text-based chat space to complement the voice coordination engine, allowing for easy link sharing and text communication during active sessions.
 - **Inter-Admin PTT Backchannel:** Allowing hosts/admins to communicate privately.
 - **Self-Hosted "Ignition" Docker Kit:** Easy deployment for private servers.
-
-## License
-
-*(Add your license information here)*
