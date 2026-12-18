@@ -9,7 +9,7 @@ import { sessionStore } from '../../../shared/sessionStore';
 import {
   MdMic, MdMicOff, MdLock, MdLockOpen, MdBolt,
   MdAnalytics, MdWarning, MdLogout, MdLocalFireDepartment,
-  MdStar, MdError
+  MdError
 } from 'react-icons/md';
 
 /** Small muted/volume indicator shown next to each member card. */
@@ -324,18 +324,19 @@ export function RoomPage() {
   };
 
   return (
-    <div className="mesh-bg" style={{ padding: '20px', maxWidth: '1400px', margin: '0 auto', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div className="mesh-bg" style={{ padding: '60px 20px 30px', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ maxWidth: '1400px', width: '100%', margin: '0 auto', flex: 1, display: 'flex', flexDirection: 'column' }}>
       <header className="glass-panel" style={{
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
-        marginBottom: '30px',
+        marginBottom: '24px',
         padding: '15px 25px',
         borderRadius: 'var(--radius-lg)'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
           <h1 style={{ margin: 0, fontSize: '1.2rem', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)' }}>
-            ROOM: <span style={{ color: 'var(--accent-lgreen)' }}>{room.id}</span>
+            ROOM: <span style={{ color: 'var(--accent-green)' }}>{room.id}</span>
           </h1>
           <div style={{
             padding: '4px 10px',
@@ -433,9 +434,9 @@ export function RoomPage() {
       <div className="triptych-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '25px', flex: 1, minHeight: '500px' }}>
         {areas.map(area => (
           <div key={area.id} className="glass-panel" style={{
-            backgroundColor: currentUser?.roomArea === area.id ? 'rgba(255, 255, 255, 0.03)' : undefined,
             borderColor: currentUser?.roomArea === area.id ? 'var(--accent-green)' : undefined,
             padding: '20px',
+            borderRadius: 'var(--radius-lg)',
             display: 'flex',
             flexDirection: 'column',
             transition: 'all var(--transition-normal)',
@@ -451,7 +452,7 @@ export function RoomPage() {
                 {area.label}
               </h2>
               {currentUser?.roomArea !== area.id && (
-                <button onClick={() => moveArea(area.id)} style={{ fontSize: '0.7rem', padding: '4px 10px', background: 'transparent', backgroundColor: 'var(--accent-lgreen)' }}>Join +</button>
+                <button onClick={() => moveArea(area.id)} style={{ fontSize: '0.7rem', padding: '4px 10px', background: 'var(--accent-lgreen)', color: '#050505', fontWeight: 'bold', border: 'none' }}>Join +</button>
               )}
             </div>
 
@@ -460,15 +461,16 @@ export function RoomPage() {
                 const peerStats = dataStats.peers.get(m.id);
                 const isSpeaking = peerStats?.isSpeaking;
                 const health = peerStats?.health || 'good';
+                const isCreator = m.id === room.hostId;
 
                 return (
                   <div key={m.id} className="hover-glow" style={{
                     display: 'flex',
                     alignItems: 'center',
                     padding: '8px 12px',
-                    background: isSpeaking ? 'var(--bg-surface-elevated)' : 'rgba(255,255,255,0.02)',
+                    background: isSpeaking ? 'var(--bg-surface-elevated)' : 'rgba(128,128,128,0.06)',
                     borderRadius: '50px',
-                    border: `1px solid ${isSpeaking ? 'var(--accent-green)' : m.isTeamAdmin ? 'var(--accent-primary)' : 'var(--border-dim)'}`,
+                    border: `1px solid ${isSpeaking ? 'var(--accent-green)' : m.isTeamAdmin ? 'var(--accent-primary)' : 'var(--border-subtle)'}`,
                     boxShadow: isSpeaking ? '0 0 15px rgba(34, 197, 94, 0.1)' : 'none',
                     transition: 'all 0.2s ease',
                     position: 'relative'
@@ -478,7 +480,7 @@ export function RoomPage() {
                         width: '32px',
                         height: '32px',
                         borderRadius: '50%',
-                        backgroundColor: m.avatar || '#333',
+                        background: m.avatar || '#333',
                         border: '2px solid var(--bg-dark)',
                         zIndex: 2,
                         position: 'relative'
@@ -509,7 +511,16 @@ export function RoomPage() {
                         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {m.name} {m.id === socket?.id ? '(YOU)' : ''}
                         </span>
-                        {m.isTeamAdmin && <MdStar title="Team Admin" style={{ color: 'var(--accent-yellow)', fontSize: '1rem' }} />}
+                        {isCreator && (
+                          <span style={{ fontSize: '0.75rem', color: 'var(--accent-green)', fontWeight: 600, flexShrink: 0 }}>
+                            (creator)
+                          </span>
+                        )}
+                        {m.isTeamAdmin && (
+                          <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600, flexShrink: 0 }}>
+                            (admin)
+                          </span>
+                        )}
                       </div>
                       <div style={{ display: 'flex', gap: '8px', marginTop: '2px' }}>
                         {peerStats?.latency && (
@@ -635,6 +646,7 @@ export function RoomPage() {
         </div>
       )}
 
+      </div>
       <style>{`
         @keyframes blink {
           0% { opacity: 1; }

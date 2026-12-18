@@ -4,6 +4,8 @@
 
 By utilizing a WebRTC P2P mesh architecture and an optimized "Mid-Fi" Opus audio profile, the platform enables seamless coordination for up to 5 users without compromising system performance or consuming excessive data.
 
+![liteCordChat Overview](screenshots/portfolio-collage-light.jpg)
+
 ## Features
 
 - **Performance-First Architecture:** Optimized for low-end PCs and mobile devices, ensuring high-quality voice even during resource-intensive tasks.
@@ -58,3 +60,7 @@ You can run the client and server using the provided npm scripts from the root d
 - **Text Chat Space (Planned):** A dedicated text-based chat space to complement the voice coordination engine, allowing for easy link sharing and text communication during active sessions.
 - **Inter-Admin PTT Backchannel:** Allowing hosts/admins to communicate privately.
 - **Self-Hosted "Ignition" Docker Kit:** Easy deployment for private servers.
+
+## License
+
+This project is licensed under the [MIT License](./LICENSE).

@@ -197,18 +197,18 @@ input::placeholder {
 
 /* Glassmorphism Utilities */
 .glass-panel {
-  background: rgba(10, 10, 10, 0.6);
+  background: rgba(24, 24, 28, 0.78);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-subtle);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .glass-card {
-  background: rgba(20, 20, 20, 0.4);
+  background: rgba(34, 34, 40, 0.55);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid var(--border-dim);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius-lg);
 }
 
@@ -223,9 +223,9 @@ input::placeholder {
 
 /* Animated Mesh Background (Dark Stealth) */
 .mesh-bg {
-  background: radial-gradient(circle at 15% 50%, rgba(30, 30, 30, 0.3), transparent 50%),
-              radial-gradient(circle at 85% 30%, rgba(20, 20, 20, 0.4), transparent 50%),
-              radial-gradient(circle at 50% 80%, rgba(40, 40, 40, 0.2), transparent 50%),
+  background: radial-gradient(circle at 15% 50%, rgba(58, 62, 82, 0.22), transparent 50%),
+              radial-gradient(circle at 85% 30%, rgba(72, 54, 64, 0.18), transparent 50%),
+              radial-gradient(circle at 50% 80%, rgba(48, 68, 62, 0.15), transparent 50%),
               var(--bg-darker);
   background-size: 200% 200%;
   animation: mesh-flow 20s ease infinite;

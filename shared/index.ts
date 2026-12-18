@@ -26,16 +26,16 @@ export const RoomSchema = z.object({
 export type Room = z.infer<typeof RoomSchema>;
 
 export const CreateRoomSchema = z.object({
-  userName: z.string().min(1),
+  userName: z.string().trim().min(1),
   avatar: z.string().optional(),
-  roomId: z.string().optional(),
+  roomId: z.string().trim().min(1).optional(),
 });
 
 export type CreateRoomRequest = z.infer<typeof CreateRoomSchema>;
 
 export const JoinRoomSchema = z.object({
-  roomId: z.string(),
-  userName: z.string().min(1),
+  roomId: z.string().trim().min(1),
+  userName: z.string().trim().min(1),
   avatar: z.string().optional(),
   token: z.string().optional(),
 });

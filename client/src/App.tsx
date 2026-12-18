@@ -4,12 +4,10 @@ import { useSocketStore } from './store/useSocketStore';
 import { Home } from './features/gatekeeper/components/Home';
 import { JoinInvite } from './features/gatekeeper/components/JoinInvite';
 import { RoomPage } from './features/triptych/components/RoomPage';
-import { SERVER_URL } from './config';
 import { MdLightMode, MdDarkMode } from 'react-icons/md';
 
 function App() {
   const { connect, disconnect } = useSocketStore();
-  const [serverVersion, setServerVersion] = useState<string>('...');
   
   // Theme Toggle State
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -29,13 +27,6 @@ function App() {
     connect();
     return () => disconnect();
   }, [connect, disconnect]);
-
-  useEffect(() => {
-    fetch(`${SERVER_URL}/health`)
-      .then(res => res.json())
-      .then(data => setServerVersion(data.version || '?'))
-      .catch(() => setServerVersion('error'));
-  }, []);
 
   return (
     <>
@@ -69,16 +60,6 @@ function App() {
             : <MdDarkMode style={{ fontSize: '1.2rem' }} />
           }
         </button>
-        <div style={{
-          color: 'var(--accent-gray)',
-          fontSize: '0.85rem',
-          fontWeight: 'bold',
-          fontFamily: 'var(--font-mono)',
-          letterSpacing: '0.05em',
-          opacity: 0.8
-        }}>
-          C: 2.05 | S: {serverVersion}
-        </div>
       </div>
       <Routes>
         <Route path="/" element={<Home />} />
